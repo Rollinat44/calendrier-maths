@@ -24,6 +24,14 @@ a{color:var(--ac)}
 h2{margin:.1em 0;font-size:1.4rem}
 h3{color:var(--ac);margin:.2em 0;font-size:1.05rem}
 .ans{display:inline-block;transform:rotate(180deg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:4px 12px;margin-top:6px;font-weight:bold}
+.try{display:flex;gap:8px;margin:10px 0 4px}
+.try input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+.try button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:var(--ac);color:#fff;cursor:pointer}
+.try button:disabled,.try input:disabled{opacity:.5;cursor:default}
+.fb{min-height:1.5em;font-weight:bold;margin:4px 0}
+.fb.ok{color:#1b7a3d}.fb.ko{color:var(--ac)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb.ok{color:#7bd88f}}
+:root[data-theme="dark"] .fb.ok{color:#7bd88f}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
 .day{font-size:.9rem;color:var(--mut)}
 </style>
@@ -58,6 +66,28 @@ var D=[
 "Maryam Mirzakhani|1977–2017|Iranienne|Téhéran, puis Stanford (États-Unis)|Première femme à recevoir la médaille Fields (2014), pour ses travaux sur la géométrie des surfaces et leurs déformations.|Combien de diagonales possède un hexagone convexe ?|9",
 "Katherine Johnson|1918–2020|Américaine|White Sulphur Springs, Hampton (centre NASA Langley)|Mathématicienne de la NASA, elle a calculé à la main des trajectoires de vol, dont celles d’Alan Shepard et de la mission Apollo 11.|Un engin voyage à 8 km/s. Quelle distance parcourt-il en 5 minutes ?|2400 km"
 ];
+var ACC=[["60","60m"],["13"],["12"],["36π","36pi"],["3","x=3"],["55"],["1"],["10"],["5"],["12"],["13"],["6"],["5050"],["11"],["5"],["4"],["30"],["8"],["13","chambre13"],["4"],["10"],["maths"],["9"],["2400","2400km"]];
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g,"").replace(/,/g,".")}
+function setup(n){
+ var key="avent-maths-"+n,st={t:0,d:0};
+ try{var r=localStorage.getItem(key);if(r)st=JSON.parse(r)}catch(e){}
+ var inp=document.getElementById("rep"),btn=document.getElementById("ok"),fb=document.getElementById("fb"),sol=document.getElementById("sol");
+ function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}}
+ function lock(){inp.disabled=true;btn.disabled=true;sol.hidden=false}
+ function msg(c,t){fb.className="fb "+c;fb.textContent=t}
+ if(st.d==1){msg("ok","✅ Bravo, bonne réponse !");lock()}
+ else if(st.d==2){msg("ko","❌ Trois essais utilisés. Voici la bonne réponse :");lock()}
+ else if(st.t>0){msg("ko","❌ Ce n’est pas ça. Il te reste "+(3-st.t)+" essai"+(3-st.t>1?"s":"")+".")}
+ function check(){
+  var v=norm(inp.value);if(!v){msg("ko","Écris d’abord une réponse.");return}
+  if(ACC[n-1].indexOf(v)>-1){st.d=1;save();msg("ok","✅ Bravo, bonne réponse !");lock();return}
+  st.t++;
+  if(st.t>=3){st.d=2;save();msg("ko","❌ Trois essais utilisés. Voici la bonne réponse :");lock()}
+  else{save();msg("ko","❌ Ce n’est pas ça. Il te reste "+(3-st.t)+" essai"+(3-st.t>1?"s":"")+".");inp.select()}
+ }
+ btn.addEventListener("click",check);
+ inp.addEventListener("keydown",function(e){if(e.key==="Enter")check()});
+}
 var app=document.getElementById("app");
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function home(){
@@ -70,9 +100,10 @@ function show(n){
  var h="<p class='day'><a href='#'>← Toutes les cases</a></p><h1>Jour "+n+"</h1><div class='card'><div class='photo'><div class='pic' aria-hidden='true'>"+esc(p[0].charAt(0))+"</div><div><h2>"+esc(p[0])+"</h2><p class='meta'>"+esc(p[1])+"</p><p class='meta'>Nationalité : "+esc(p[2])+"</p><p class='meta'>Lieux de vie : "+esc(p[3])+"</p></div></div>";
  h+="<p class='meta'><a href='https://commons.wikimedia.org/w/index.php?search="+q+"+portrait' target='_blank' rel='noopener'>Voir son portrait sur Wikimédia Commons</a></p></div>";
  h+="<div class='card'><h3>Ses apports</h3><p>"+esc(p[4])+"</p></div>";
- h+="<div class='card'><h3>L’énigme du jour</h3><p>"+esc(p[5])+"</p><p class='meta'>Réponse (tourne ton écran !) :</p><span class='ans'>"+esc(p[6])+"</span></div>";
+ h+="<div class='card'><h3>L’énigme du jour</h3><p>"+esc(p[5])+"</p><div class='try' id='try'><input id='rep' type='text' autocomplete='off' autocapitalize='off' placeholder='Ta réponse' aria-label='Ta réponse'><button id='ok' type='button'>Valider</button></div><div class='fb' id='fb' role='status' aria-live='polite'></div><div id='sol' hidden><p class='meta'>Réponse (tourne ton écran !) :</p><span class='ans'>"+esc(p[6])+"</span></div></div>";
  h+="<div class='nav'>"+(n>1?"<a href='#jour-"+(n-1)+"'>← Jour "+(n-1)+"</a>":"<span></span>")+(n<24?"<a href='#jour-"+(n+1)+"'>Jour "+(n+1)+" →</a>":"<span></span>")+"</div>";
  app.innerHTML=h;
+ setup(n);
 }
 function route(){
  var m=/^#jour-(\d+)$/.exec(location.hash),n=m?parseInt(m[1],10):0;
