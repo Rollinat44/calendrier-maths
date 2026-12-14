@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calendrier de l’avent des mathématiciens</title>
+<meta name="claude:search" content="Calendrier de l’avent mathématique niveau lycée : 24 pages, une par mathématicien, avec biographie, nationalité, lieux de vie, apports et une énigme dont la réponse est affichée tête en bas. Aussi appelé avent des maths ou calendrier de Noël scientifique.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf7f0;--fg:#22303c;--card:#fff;--ac:#b3261e;--mut:#667;--bd:#e3d9c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17202a;--fg:#ecebe6;--card:#1f2c38;--ac:#ff8a80;--mut:#a9b3bd;--bd:#33424f}}
+:root[data-theme="dark"]{--bg:#17202a;--fg:#ecebe6;--card:#1f2c38;--ac:#ff8a80;--mut:#a9b3bd;--bd:#33424f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.6rem;color:var(--ac);margin:.2em 0}
+a{color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:18px}
+.grid a{display:block;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 6px;text-align:center;text-decoration:none;color:var(--fg);font-size:.8rem}
+.grid b{display:block;font-size:1.4rem;color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+.photo{display:flex;gap:14px;align-items:center}
+.pic{flex:none;width:86px;height:104px;border-radius:8px;border:2px dashed var(--bd);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--ac)}
+.meta{color:var(--mut);font-size:.9rem;margin:0}
+h2{margin:.1em 0;font-size:1.4rem}
+h3{color:var(--ac);margin:.2em 0;font-size:1.05rem}
+.ans{display:inline-block;transform:rotate(180deg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:4px 12px;margin-top:6px;font-weight:bold}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.day{font-size:.9rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// nom | dates | nationalité | lieux de vie | apports | énigme | réponse
+var D=[
+"Thalès de Milet|v. 625–547 av. J.-C.|Grec|Milet (Ionie, actuelle Turquie) ; voyage en Égypte|L’un des premiers à démontrer des résultats de géométrie. Le théorème de Thalès relie les longueurs dans des triangles formés par des droites parallèles. Selon la tradition, il aurait mesuré la hauteur d’une pyramide grâce à son ombre.|Un bâton de 2 m projette une ombre de 3 m. Au même moment, l’ombre d’une pyramide mesure 90 m. Quelle est sa hauteur (en m) ?|60 m",
+"Pythagore de Samos|v. 570–480 av. J.-C.|Grec|Samos, puis Crotone (Italie du Sud)|Fondateur d’une école mêlant mathématiques et philosophie. Le théorème qui porte son nom relie les trois côtés d’un triangle rectangle : a² + b² = c².|Dans un triangle rectangle, les côtés de l’angle droit mesurent 5 et 12. Combien mesure l’hypoténuse ?|13",
+"Euclide|v. 300 av. J.-C.|Grec|Alexandrie (Égypte)|Auteur des Éléments, modèle de raisonnement déductif pendant plus de 2000 ans. Il a démontré qu’il existe une infinité de nombres premiers et décrit l’algorithme du PGCD.|Calcule le PGCD de 84 et 36 avec l’algorithme d’Euclide.|12",
+"Archimède|287–212 av. J.-C.|Grec|Syracuse (Sicile)|Il a calculé le volume de la sphère et encadré π entre 3,140 et 3,143. Il a aussi étudié le levier et la poussée d’Archimède.|Quel est le volume d’une sphère de rayon 3, exprimé en fonction de π ? (V = 4/3 × π × r³)|36π",
+"Al-Khwârizmî|v. 780–850|Perse (Khwarezm)|Bagdad, à la Maison de la Sagesse|Son traité sur la résolution des équations a donné son nom à l’algèbre (al-jabr), et son propre nom a donné le mot « algorithme ». Il a diffusé la numération décimale indienne.|Résous x² + 10x = 39 en cherchant la solution positive.|x = 3",
+"Leonardo Fibonacci|v. 1175–1250|Italien|Pise ; études à Béjaïa (Algérie)|Son Liber Abaci a fait connaître en Europe les chiffres indo-arabes. La suite qui porte son nom (chaque terme est la somme des deux précédents) apparaît dans la nature.|Suite : 1, 1, 2, 3, 5, 8, 13… Quel est le 10e terme ?|55",
+"Pierre de Fermat|v. 1601–1665|Français|Beaumont-de-Lomagne, Toulouse (conseiller au Parlement)|Mathématicien amateur de génie : il a fondé avec Pascal les probabilités et énoncé le petit théorème de Fermat. Son « grand théorème » n’a été démontré qu’en 1994.|Quel est le reste de la division de 2¹⁰ par 11 ? (indice : 2¹⁰ = 1024)|1",
+"Blaise Pascal|1623–1662|Français|Clermont-Ferrand, Rouen, Paris|À 19 ans, il invente la Pascaline, machine à calculer. Son triangle donne les coefficients binomiaux, et il fonde avec Fermat le calcul des probabilités.|Combien y a-t-il de façons de choisir 2 éléments parmi 5 ?|10",
+"René Descartes|1596–1650|Français|La Haye en Touraine, Pays-Bas, Stockholm|Il invente la géométrie analytique : repérer un point par des coordonnées, d’où l’adjectif « cartésien ». Il relie ainsi géométrie et algèbre.|Quelle est la distance entre A(1 ; 2) et B(4 ; 6) ?|5",
+"Isaac Newton|1643–1727|Anglais|Woolsthorpe, Cambridge, Londres|Il développe le calcul infinitésimal (dérivées, intégrales) et la loi de la gravitation universelle, publiée dans les Principia.|Quel est le nombre dérivé de f(x) = x³ en x = 2 ?|12",
+"Gottfried Wilhelm Leibniz|1646–1716|Allemand|Leipzig, Paris, Hanovre|Co-inventeur du calcul infinitésimal : on lui doit la notation dy/dx et le signe ∫. Il a aussi étudié le système binaire, base de l’informatique.|Convertis 1101 (en base 2) en base 10.|13",
+"Leonhard Euler|1707–1783|Suisse|Bâle, Saint-Pétersbourg, Berlin|Mathématicien le plus prolifique de l’histoire. Il introduit la notation f(x), le nombre e, et fonde la théorie des graphes. Sa formule e^(iπ) + 1 = 0 est célèbre.|Un cube a 8 sommets et 12 arêtes. Avec la relation d’Euler S − A + F = 2, combien a-t-il de faces ?|6",
+"Carl Friedrich Gauss|1777–1855|Allemand|Brunswick, Göttingen|Surnommé le « prince des mathématiciens ». Enfant, il aurait trouvé instantanément la somme des entiers de 1 à 100. On lui doit la loi normale (courbe en cloche).|Calcule 1 + 2 + 3 + … + 100.|5050",
+"Sophie Germain|1776–1831|Française|Paris|Autodidacte, elle a étudié sous un pseudonyme masculin. Elle a fait avancer le théorème de Fermat et la théorie de l’élasticité (prix de l’Académie des sciences, 1816).|Un nombre premier p est « de Germain » si 2p + 1 est aussi premier. Quel est le plus petit nombre de Germain supérieur à 5 ?|11 (2×11+1 = 23)",
+"Évariste Galois|1811–1832|Français|Bourg-la-Reine, Paris|Mort en duel à 20 ans, il a créé la théorie des groupes pour comprendre pourquoi certaines équations de degré 5 ne se résolvent pas avec des racines.|Combien l’équation x⁵ = 1 a-t-elle de solutions dans l’ensemble des nombres complexes ?|5",
+"Émilie du Châtelet|1706–1749|Française|Paris, château de Cirey|Elle a traduit en français les Principia de Newton et rendu cette physique accessible. Elle a défendu que l’énergie d’un corps en mouvement est proportionnelle au carré de sa vitesse.|Si la vitesse d’une voiture double, par combien est multipliée son énergie cinétique ?|4",
+"Ada Lovelace|1815–1852|Britannique|Londres|Collaboratrice de Charles Babbage, elle a écrit en 1843 ce que l’on considère comme le premier programme informatique, destiné à la machine analytique.|s ← 0 ; pour i de 1 à 4 : s ← s + i². Quelle est la valeur finale de s ?|30",
+"Bernhard Riemann|1826–1866|Allemand|Breselenz, Göttingen, Berlin|Il a défini rigoureusement l’intégrale (sommes de Riemann) et créé la géométrie riemannienne, outil de la relativité générale. Son hypothèse sur les nombres premiers reste non résolue.|Quelle est l’aire sous la droite d’équation y = x entre x = 0 et x = 4 ?|8",
+"David Hilbert|1862–1943|Allemand|Königsberg, Göttingen|En 1900, il propose 23 problèmes qui ont orienté les mathématiques du XXe siècle. Son « hôtel de Hilbert » illustre les paradoxes de l’infini.|Dans un hôtel infini complet, 3 clients arrivent. Chaque client de la chambre n passe à la chambre n + 3. Où va le client de la chambre 10 ?|Chambre 13",
+"Emmy Noether|1882–1935|Allemande|Erlangen, Göttingen, puis Bryn Mawr (États-Unis)|Fondatrice de l’algèbre abstraite. Son théorème relie chaque symétrie d’un système physique à une loi de conservation, comme celle de l’énergie.|Combien un carré possède-t-il d’axes de symétrie ?|4",
+"Srinivasa Ramanujan|1887–1920|Indien|Erode, Kumbakonam, Madras, Cambridge|Autodidacte, il a découvert des milliers de formules sur les séries et les nombres. Anecdote : le taxi numéro 1729 est le plus petit nombre somme de deux cubes de deux façons.|1729 = 1³ + 12³ = 9³ + ?³. Quel est ce nombre ?|10",
+"Alan Turing|1912–1954|Britannique|Londres, Cambridge, Bletchley Park, Manchester|Père de l’informatique théorique avec sa « machine de Turing ». Pendant la guerre, il a contribué à casser le code de la machine Enigma.|Chiffre de César, décalage de 3 lettres vers l’avant (A→D). Décode PDWKV.|MATHS",
+"Maryam Mirzakhani|1977–2017|Iranienne|Téhéran, puis Stanford (États-Unis)|Première femme à recevoir la médaille Fields (2014), pour ses travaux sur la géométrie des surfaces et leurs déformations.|Combien de diagonales possède un hexagone convexe ?|9",
+"Katherine Johnson|1918–2020|Américaine|White Sulphur Springs, Hampton (centre NASA Langley)|Mathématicienne de la NASA, elle a calculé à la main des trajectoires de vol, dont celles d’Alan Shepard et de la mission Apollo 11.|Un engin voyage à 8 km/s. Quelle distance parcourt-il en 5 minutes ?|2400 km"
+];
+var app=document.getElementById("app");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function home(){
+ var h="<h1>🎄 Calendrier de l’avent des mathématiciens</h1><p>24 mathématiciens, 24 énigmes. Choisis ta case, ou scanne le QR code de ton calendrier.</p><div class='grid'>";
+ D.forEach(function(d,i){h+="<a href='#jour-"+(i+1)+"'><b>"+(i+1)+"</b>"+esc(d.split("|")[0])+"</a>"});
+ app.innerHTML=h+"</div>";
+}
+function show(n){
+ var p=D[n-1].split("|"),q=encodeURIComponent(p[0]);
+ var h="<p class='day'><a href='#'>← Toutes les cases</a></p><h1>Jour "+n+"</h1><div class='card'><div class='photo'><div class='pic' aria-hidden='true'>"+esc(p[0].charAt(0))+"</div><div><h2>"+esc(p[0])+"</h2><p class='meta'>"+esc(p[1])+"</p><p class='meta'>Nationalité : "+esc(p[2])+"</p><p class='meta'>Lieux de vie : "+esc(p[3])+"</p></div></div>";
+ h+="<p class='meta'><a href='https://commons.wikimedia.org/w/index.php?search="+q+"+portrait' target='_blank' rel='noopener'>Voir son portrait sur Wikimédia Commons</a></p></div>";
+ h+="<div class='card'><h3>Ses apports</h3><p>"+esc(p[4])+"</p></div>";
+ h+="<div class='card'><h3>L’énigme du jour</h3><p>"+esc(p[5])+"</p><p class='meta'>Réponse (tourne ton écran !) :</p><span class='ans'>"+esc(p[6])+"</span></div>";
+ h+="<div class='nav'>"+(n>1?"<a href='#jour-"+(n-1)+"'>← Jour "+(n-1)+"</a>":"<span></span>")+(n<24?"<a href='#jour-"+(n+1)+"'>Jour "+(n+1)+" →</a>":"<span></span>")+"</div>";
+ app.innerHTML=h;
+}
+function route(){
+ var m=/^#jour-(\d+)$/.exec(location.hash),n=m?parseInt(m[1],10):0;
+ if(n>=1&&n<=24)show(n);else home();
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
